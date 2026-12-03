@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2024-2026 Zerocracy
+# SPDX-License-Identifier: MIT
+---
+runs: 2
+input:
+  -
+    _id: 1
+    what: greeting-request
+    when: 2024-05-12T23:54:24Z
+    hi: 'How are you?'
+  -
+    _id: 2
+    what: unrelated
+    when: 2024-05-12T23:54:24Z
+  -
+    _id: 3
+    what: answered
+    when: 2024-05-12T23:54:24Z
+    hi: 'Hello there!'
+    hello: 'Already answered.'
+  -
+    _id: 4
+    what: existing-greeting
+    when: 2024-05-12T23:54:24Z
+    hello: 'A different greeting.'
+expected:
+  - /fb[count(f)=4]
+  - /fb/f[_id=1 and count(hello)=1]
+  - /fb/f[_id=2 and not(hello)]
+  - /fb/f[_id=3 and count(hello)=1 and hello="Already answered."]
+  - /fb/f[_id=4 and count(hello)=1 and hello="A different greeting."]
