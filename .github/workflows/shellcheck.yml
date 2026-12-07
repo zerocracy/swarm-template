@@ -6,20 +6,19 @@ name: shellcheck
 'on':
   push:
     branches:
-      - master
+      - '**'
     paths:
       - '**.sh'
       - '**.bash'
       - '.github/workflows/shellcheck.yml'
   pull_request:
-    branches:
-      - master
     paths:
       - '**.sh'
       - '**.bash'
       - '.github/workflows/shellcheck.yml'
 jobs:
   shellcheck:
+    if: (github.base_ref || github.ref_name) == github.event.repository.default_branch
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:
