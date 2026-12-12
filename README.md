@@ -35,13 +35,16 @@ bundle exec rake
 
 ## Adding a New Judge
 
+The template already includes `say-hello`. Add a second judge that marks an
+approved change as ready to merge. Both judges can run on the same factbase.
+
 1. Create a directory for your judge:
 
 ```bash
-mkdir judges/hello-world
+mkdir judges/mark-ready
 ```
 
-1. Write the judge logic in `judges/hello-world/hello-world.rb`:
+1. Write the judge logic in `judges/mark-ready/mark-ready.rb`:
 
 ```ruby
 # frozen_string_literal: true
@@ -51,12 +54,12 @@ mkdir judges/hello-world
 
 require 'fbe/fb'
 
-Fbe.fb.query('(and (exists hi) (absent hello))').each do |f|
-  f.hello = say('Hello, {name}!')
+Fbe.fb.query('(and (eq what "change") (eq approved 1) (absent ready_to_merge))').each do |f|
+  f.ready_to_merge = 1
 end
 ```
 
-1. Write a YAML test in `judges/hello-world/hello-world.yml`:
+1. Write a YAML test in `judges/mark-ready/approved-change.yml`:
 
 ```yaml
 # SPDX-FileCopyrightText: Copyright (c) 2024-2026 Zerocracy
@@ -66,12 +69,15 @@ runs: 2
 input:
   -
     _id: 1
-    what: something-else
-    when: 2024-05-12T23:54:24Z
-    hi: 'How are you?'
+    what: change
+    approved: 1
+  -
+    _id: 2
+    what: change
+    approved: 0
 expected:
-  - /fb[count(f)=1]
-  - /fb/f[_id=1]/hello
+  - /fb/f[_id=1 and ready_to_merge=1]
+  - /fb/f[_id=2 and not(ready_to_merge)]
 ```
 
 1. Run the judge YAML tests:
