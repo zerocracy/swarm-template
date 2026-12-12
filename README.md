@@ -28,6 +28,15 @@ entry.sh                    — Docker entry point
 You will need [Ruby](https://www.ruby-lang.org/en/) 3.4+ and
 [Bundler](https://bundler.io/) installed.
 
+On x86-64 Alpine Linux, add the musl platform to your local lockfile first.
+This lets Bundler install the native gems for Alpine at the locked versions.
+
+```bash
+bundle lock --add-platform x86_64-linux-musl
+```
+
+Then install the dependencies and run the build:
+
 ```bash
 bundle install
 bundle exec rake
