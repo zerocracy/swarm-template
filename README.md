@@ -1,6 +1,6 @@
 # Swarm of Judges
 
-[![rake](https://github.com/zerocracy/swarm-template/actions/workflows/rake.yml/badge.svg)](https://github.com/zerocracy/swarm-template/actions/workflows/rake.yml)
+Upstream template build [![rake][template-badge]][template-runs]
 
 Use this repository as a template to create your own swarm of
 [judges](https://github.com/yegor256/judges)
@@ -24,6 +24,10 @@ entry.sh                    — Docker entry point
 ```
 
 ## Quick Start
+
+To display your swarm's build status, replace the upstream badge line above
+with the badge Markdown from your repository. Open **Actions**, select the
+**rake** workflow, and choose **Create status badge**.
 
 You will need [Ruby](https://www.ruby-lang.org/en/) 3.4+ and
 [Bundler](https://bundler.io/) installed.
@@ -112,3 +116,6 @@ Make sure your build is green before you submit your pull request.
 - [fbe gem](https://github.com/zerocracy/fbe)
 - [Factbase](https://github.com/yegor256/factbase)
 - [Zerocracy](https://www.zerocracy.com)
+
+[template-badge]: https://github.com/zerocracy/swarm-template/actions/workflows/rake.yml/badge.svg
+[template-runs]: https://github.com/zerocracy/swarm-template/actions/workflows/rake.yml
