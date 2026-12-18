@@ -73,7 +73,7 @@ class TestEntry < Minitest::Test
       args = File.join(dir, 'args.txt')
 
       [
-        [['', dir], 'The first argument must be the ID of the job to process'],
+        *['', '   ', "\t \n"].map { |id| [[id, dir], 'The first argument must be the ID of the job to process'] },
         [['job-42'], "The second argument must be the directory where 'base.fb' is located"],
         [['job-42', File.join(dir, 'missing')], 'does not exist']
       ].each do |argv, message|
