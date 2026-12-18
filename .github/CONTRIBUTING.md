@@ -16,4 +16,6 @@ bundle exec rake
 3. Keep HoC ≤ 133 (`gem install hoc && hoc master..HEAD`)
 4. PR body must include `Fixes #<issue-number>`
 5. Write PR description and commits in English
-6. Post `@yegor256 please review` after creating the PR
+6. After opening a PR, ask the target repository's [code owner](CODEOWNERS)
+   for a review. For PRs to `zerocracy/swarm-template`, post
+   `@yegor256 please review`.
