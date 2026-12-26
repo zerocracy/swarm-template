@@ -29,5 +29,5 @@ jobs:
           python-version: 3.15
       - run: pip install bashate
       - run: |
-          readarray -t files < <(find . -name '*.sh' -not -path './.git/*')
+          readarray -t files < <(find . \( -name '*.sh' -o -name '*.bash' \) -not -path './.git/*')
           bashate -i E006,E003 "${files[@]}"
