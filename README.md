@@ -6,6 +6,11 @@ Use this repository as a template to create your own swarm of
 [judges](https://github.com/yegor256/judges)
 for [Zerocracy](https://www.zerocracy.com).
 
+After creating your repository, replace `@yegor256` in
+[.github/CODEOWNERS](.github/CODEOWNERS) with a user or visible team that has
+write access to your repository. Commit the change to the branch your pull
+requests target so GitHub can request reviews from that owner.
+
 ## What is a Judge?
 
 A judge is a Ruby script that processes facts stored in a
