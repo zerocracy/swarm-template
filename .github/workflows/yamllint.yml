@@ -6,18 +6,17 @@ name: yamllint
 'on':
   push:
     branches:
-      - master
+      - '**'
     paths:
       - '**.yml'
       - '**.yaml'
   pull_request:
-    branches:
-      - master
     paths:
       - '**.yml'
       - '**.yaml'
 jobs:
   yamllint:
+    if: (github.base_ref || github.ref_name) == github.event.repository.default_branch
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:
