@@ -54,7 +54,8 @@ mkdir judges/mark-ready
 
 require 'fbe/fb'
 
-Fbe.fb.query('(and (eq what "change") (eq approved 1) (absent ready_to_merge))').each do |f|
+query = '(and (eq what "change") (eq approved 1) (absent ready_to_merge))'
+Fbe.fb.query(query).each do |f|
   f.ready_to_merge = 1
 end
 ```
