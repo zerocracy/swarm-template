@@ -68,6 +68,16 @@ class TestEntry < Minitest::Test
     end
   end
 
+  def test_propagates_the_exit_status_of_judges
+    Dir.mktmpdir do |dir|
+      bin = judges_stub(dir, status: 42)
+      _, _, status, passed = invoke(bin, File.join(dir, 'args.txt'), ['job-42', dir], ENTRY)
+
+      assert_equal('update', passed.first)
+      assert_equal(42, status.exitstatus)
+    end
+  end
+
   def test_refuses_to_run_when_the_arguments_are_not_usable
     Dir.mktmpdir do |dir|
       args = File.join(dir, 'args.txt')
@@ -84,11 +94,11 @@ class TestEntry < Minitest::Test
 
   private
 
-  def judges_stub(dir)
+  def judges_stub(dir, status: 0)
     bin = File.join(dir, 'bin')
     FileUtils.mkdir_p(bin)
     stub = File.join(bin, 'judges')
-    File.write(stub, JUDGES_STUB)
+    File.write(stub, "#{JUDGES_STUB}exit #{status}\n")
     FileUtils.chmod(0o755, stub)
     bin
   end
