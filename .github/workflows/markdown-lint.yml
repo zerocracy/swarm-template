@@ -6,18 +6,17 @@ name: markdown-lint
 'on':
   push:
     branches:
-      - master
+      - '**'
     paths:
       - '**.md'
       - '.github/workflows/markdown-lint.yml'
   pull_request:
-    branches:
-      - master
     paths:
       - '**.md'
       - '.github/workflows/markdown-lint.yml'
 jobs:
   markdown-lint:
+    if: (github.base_ref || github.ref_name) == github.event.repository.default_branch
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:

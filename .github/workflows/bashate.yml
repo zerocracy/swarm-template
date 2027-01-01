@@ -6,20 +6,19 @@ name: bashate
 'on':
   push:
     branches:
-      - master
+      - '**'
     paths:
       - '**.sh'
       - '**.bash'
       - '.github/workflows/bashate.yml'
   pull_request:
-    branches:
-      - master
     paths:
       - '**.sh'
       - '**.bash'
       - '.github/workflows/bashate.yml'
 jobs:
   bashate:
+    if: (github.base_ref || github.ref_name) == github.event.repository.default_branch
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     steps:
