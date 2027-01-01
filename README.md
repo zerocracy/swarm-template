@@ -10,8 +10,10 @@ for [Zerocracy](https://www.zerocracy.com).
 
 A judge is a Ruby script that processes facts stored in a
 [Factbase](https://github.com/yegor256/factbase) (`.fb` file).
-Each judge reads existing facts via S-expression queries and creates new facts
-based on business rules. Judges run in cycles until no new facts are produced.
+Judges select facts with S-expression queries and apply business rules. They
+can create facts or update existing ones. For example, `say-hello` adds a
+`hello` property to an existing fact. The swarm converges when a full cycle
+makes no changes to the factbase.
 
 ## Project Structure
 
