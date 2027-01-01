@@ -6,7 +6,7 @@ set -e
 set -o pipefail
 
 id=$1
-if [ -z "${id}" ]; then
+if [[ -z "${id//[[:space:]]/}" ]]; then
   echo "The first argument must be the ID of the job to process"
   exit 1
 fi
