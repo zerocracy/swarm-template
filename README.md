@@ -33,6 +33,23 @@ bundle install
 bundle exec rake
 ```
 
+## Run the sample judge on local data
+
+After installing the bundle, run these commands from the repository root
+to see what the shipped `say-hello` judge does to a fact:
+
+```bash
+sample=$(mktemp -d)
+printf '%s\n' '- hi: 1' > "$sample/input.yml"
+bundle exec judges import "$sample/input.yml" "$sample/demo.fb"
+bundle exec judges update --lib lib judges "$sample/demo.fb"
+bundle exec judges print --format yaml "$sample/demo.fb" "$sample/result.yml"
+cat "$sample/result.yml"
+```
+
+The exported fact contains the original `hi` and a `hello` greeting.
+The sample judge chooses a name, so the greeting can differ between runs.
+
 ## Adding a New Judge
 
 1. Create a directory for your judge:
